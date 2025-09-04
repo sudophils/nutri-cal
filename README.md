@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NutriCal AI - Instant Nutrition Analysis
+
+A fast, mobile-first web application that analyzes meal photos and provides instant macronutrient breakdowns using AI. Built with Next.js and Tailwind CSS.
+
+## Features
+
+- 📱 **Mobile-first design** - Optimized for all devices
+- 📷 **Image upload & camera capture** - Take photos or upload existing images
+- ⚡ **Instant analysis** - Get nutrition data in seconds
+- 🎯 **Detailed macros** - Protein, carbs, fat, and total calories
+- 🔒 **Privacy-focused** - Images are processed securely
+- ✨ **Beautiful UI** - Clean, modern interface with smooth animations
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Language**: TypeScript
+- **Deployment**: Vercel-ready
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+3. **Open your browser**:
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## API Endpoints
+
+### POST /api/analyze
+
+Analyzes uploaded meal images and returns nutrition data.
+
+**Request**: Multipart form data with an image file
+**Response**: JSON with nutrition breakdown
+
+```json
+{
+  "success": true,
+  "data": {
+    "protein": 28.5,
+    "carbs": 45.2,
+    "fat": 12.8,
+    "calories": 387,
+    "confidence": 0.89
+  }
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Build**: `npm run build`
+- **Start**: `npm start`
+- **Lint**: `npm run lint`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── analyze/
+│   │       └── route.ts     # Nutrition analysis API
+│   ├── globals.css          # Global styles
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Main application
+└── ...
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Future Enhancements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Real AI nutrition analysis integration
+- User accounts and meal history
+- Nutritional goal tracking
+- Export functionality
+- Multiple image analysis
+- Food recognition accuracy improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License - see LICENSE file for details.
